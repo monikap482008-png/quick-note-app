@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html><head><title>Quick Note</title>
+<style>body{font-family:Arial; padding:20px} input{padding:10px; width:300px} button{padding:10px; background:blue; color:white; border:none}</style>
+</head><body>
+<h2>Quick Note</h2>
+<h3>New Note</h3>
+<input id="note" placeholder="Type your note...">
+<button onclick="saveNote()">Save Note</button>
+<h3>Your Saved Notes</h3>
+<ul>
+{% for n in notes %}
+<li>{{ n[1] }}</li>
+{% endfor %}
+</ul>
+<script>
+function saveNote(){
+  let text = document.getElementById('note').value;
+  fetch('/save', {method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify({text:text})})
+  .then(()=> location.reload());
+}
+</script>
+</body></html>
